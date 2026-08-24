@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lego vs Orcs: MY STUDDDD</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23c62828'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ffd23f'/%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1a2634;
+    font-family:"Trebuchet MS",Verdana,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;}
+  #game{position:fixed;inset:0;}
+  canvas{display:block;}
+  .hud{position:fixed;left:0;top:0;right:0;padding:8px 12px;display:flex;gap:14px;align-items:center;
+    pointer-events:none;z-index:5;color:#fff;text-shadow:2px 2px 0 #000;font-weight:bold;}
+  #studs{font-size:26px;color:#ffd23f;}
+  #wave{font-size:18px;}
+  #hp{font-size:18px;color:#ff6a5e;}
+  .btnrow{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:12px;z-index:6;}
+  .ubtn{width:96px;height:110px;border-radius:14px;border:4px solid #101820;background:#2c3e50;color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;cursor:grab;
+    text-shadow:1px 1px 0 #000;box-shadow:0 4px 0 #101820;touch-action:none;}
+  .ubtn .cost{color:#ffd23f;margin-top:4px;}
+  .ubtn.poor{opacity:.45;cursor:not-allowed;}
+  .ubtn.sel{outline:4px solid #ffd23f;transform:translateY(-4px);}
+  .overlay{position:fixed;inset:0;background:rgba(10,16,24,.86);z-index:20;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;}
+  .overlay h1{font-size:min(9vw,52px);margin:0 0 10px;color:#ffd23f;text-shadow:3px 3px 0 #000;}
+  .overlay p{max-width:640px;line-height:1.5;font-size:17px;margin:6px 0;}
+  .overlay button{margin-top:18px;font-size:22px;padding:12px 34px;border-radius:12px;border:4px solid #101820;
+    background:#e74c3c;color:#fff;font-weight:bold;cursor:pointer;box-shadow:0 5px 0 #101820;}
+  .overlay button:hover{filter:brightness(1.15);}
+  .hidden{display:none !important;}
+  #banner{position:fixed;left:0;right:0;top:38%;text-align:center;z-index:8;pointer-events:none;
+    font-size:min(10vw,58px);font-weight:bold;color:#ff6a5e;text-shadow:4px 4px 0 #000;opacity:0;}
+  #bossTag{position:fixed;z-index:9;pointer-events:none;font-weight:bold;color:#b388ff;
+    text-shadow:2px 2px 0 #000;font-size:16px;transform:translate(-50%,-100%);white-space:nowrap;}
+  .overlay .shopbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .overlay button.poor{opacity:.45;cursor:not-allowed;}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="game"></div>
+<div class="hud"><span id="studs">Studs: 60</span><span id="wave">Wave 1/8</span><span id="hp">Base HP: 100</span><span id="sndBtn" style="cursor:pointer">SND ON</span></div>
+<div class="btnrow">
+  <div class="ubtn" id="b0" data-i="0"></div>
+  <div class="ubtn" id="b1" data-i="1"></div>
+  <div class="ubtn" id="b2" data-i="2"></div>
+</div>
+<div id="banner"></div>
+<div id="bossTag" class="hidden">GNARL THE UNSTUDDED</div>
+<div class="overlay hidden" id="shopOv">
+  <h1>FIELD SHOP</h1>
+  <p>A memo from Commander Brickface arrives between waves:<br>
+  "Spend the expense account. Do NOT expense a ladder. They have one."</p>
+  <div class="shopbtns">
+    <button id="repairBtn">REPAIR BASE<br>(-30 studs, +40 HP)</button>
+    <button id="nextBtn">NEXT WAVE<br>(+10 stud bonus)</button>
+  </div>
+</div>
+<div class="overlay" id="startOv">
+  <h1>LEGO VS ORCS</h1>
+  <p>The orcs heard your bricks are 90% off. They are coming to take every last stud, screaming
+  the ancient war cry: "MY STUDDDD!"</p>
+  <p><b>How to play:</b> DRAG a soldier card down onto a lane and release to drop him in
+  (mouse or touch). You earn studs over time.</p>
+  <p><b>Keyboard:</b> 1 / 2 / 3 pick a soldier, then A / S / D drops him into lanes 1 / 2 / 3.</p>
+  <p>Survive 8 waves. If your base HP hits 0, the orcs will reorganize your bricks. Permanently.</p>
+  <button id="startBtn">BRICK UP</button>
+</div>
+<div class="overlay hidden" id="endOv">
+  <h1 id="endTitle"></h1>
+  <p id="endText"></p>
+  <button id="againBtn">FIGHT AGAIN</button>
+</div>
+<script src="story.js"></script>
+<script src="shared/meta.js"></script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
